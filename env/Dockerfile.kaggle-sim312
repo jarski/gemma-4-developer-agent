@@ -1,0 +1,11 @@
+# Stand-in for the Kaggle GPU image (Python 3.12, which the wheelhouse's vLLM stack needs) to test
+# tools/kaggle_eval.py --isolated, whose sandboxes then run the standalone CPython 3.13.
+# Context: a folder holding the swegemma, adk-submission and adk-eval-core wheels.
+FROM python:3.12-slim
+RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends git patch && rm -rf /var/lib/apt/lists/* \
+    && git config --global user.email "agent@eval" && git config --global user.name "Agent" \
+    && git config --global init.defaultBranch main
+COPY *.whl /tmp/harness/
+RUN pip install --no-cache-dir --no-deps /tmp/harness/*.whl \
+    && pip install --no-cache-dir "google-adk==1.36.1" litellm docker pyyaml rich numpy networkx \
+       cachetools python-dotenv pandas google-genai

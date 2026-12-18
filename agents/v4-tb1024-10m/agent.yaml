@@ -1,0 +1,14 @@
+# v4-tb1024-10m: v4-tb1024-8m (tb8) with a 10-minute cap, nothing else changed (Nov 14). A dev-run bundle, not a
+# submission: its GPU run is a third run of tb7/tb8 that can be replayed at 8, 9 and 10 scorer-minutes, to measure
+# what the minutes past 8 add within one run (PLAN.md section 9, Nov 14).
+name: swe_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+instruction: !include prompts/system.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+generate_content_config: !include configs/sampling.yaml

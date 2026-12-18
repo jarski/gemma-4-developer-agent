@@ -1,0 +1,6 @@
+# Dev copy of the scorer's sandbox image for local verification of the public tasks.
+# Adds test plugins that the harness never injects (it skips pytest_* wheels), so that
+# reference patches pass. Build (see CLAUDE.md for the DOCKER_CONFIG workaround):
+#   docker build --platform linux/amd64 -t swebench-sandbox-dev:latest -f env/Dockerfile.dev env
+FROM swebench-sandbox:latest
+RUN pip install --no-cache-dir pytest-httpbin==2.1.0 httpbin==0.10.2 trustme

@@ -1,0 +1,13 @@
+# v4-tb1024: v4 with half the thinking budget (1024 instead of 2048), everything else unchanged. In v4's dev
+# run 69% of generated tokens were thinking; 1024 cuts 13% of all tokens, from the 6% of calls that think longest.
+name: swe_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+instruction: !include prompts/system.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+generate_content_config: !include configs/sampling.yaml

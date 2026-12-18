@@ -1,0 +1,14 @@
+# v6-8m-50c: v6-8m with 50 tool calls instead of 40 (eval_config and the prompt's budget line), nothing else
+# changed. At 8 minutes the call cap ends more runs than the time cap: 26 of tb7r's 125 GPU runs hit 40 calls, 11
+# the time cap, and 15-23% of v6's TPU runs hit 40 calls (PLAN.md log, Nov 4). The TPU A/Bs ab6 and ab7 test it.
+name: swe_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+instruction: !include prompts/system.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+generate_content_config: !include configs/sampling.yaml

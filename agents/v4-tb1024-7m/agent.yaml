@@ -1,0 +1,13 @@
+# v4-tb1024-7m: v4-tb1024 (v4 with thinking budget 1024 instead of 2048) with a 7-minute cap instead of 6. Its
+# replayed dev run projects 12.2 h at 7 minutes (v4-7m: 12.7 h); a candidate if v4-7m scores (PLAN.md, Oct 24).
+name: swe_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+instruction: !include prompts/system.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+generate_content_config: !include configs/sampling.yaml

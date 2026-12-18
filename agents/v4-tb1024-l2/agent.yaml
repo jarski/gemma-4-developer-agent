@@ -1,0 +1,17 @@
+# v4-tb1024-l2: v4-tb1024 (v4 with thinking budget 1024) with LoRA l2, which was trained on v4's runs
+# (budget 2048; the prompt tokens are the same, the budget is a request parameter). A LoRA would ship with
+# tb1024, so l2 is evaluated here against tb1024's dev run (PLAN.md log, Oct 25). The adapter weights stay
+# out of the repo: pass them to tools/check_bundle.py with --adapter l2=DIR, and to an eval notebook through a
+# dataset with make_eval_notebook.py --dataset ... --adapter l2=GLOB.
+name: swe_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+adapter: l2
+instruction: !include prompts/system.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+generate_content_config: !include configs/sampling.yaml

@@ -1,0 +1,15 @@
+# v6-8m-ef: v6-8m with two lines against broken edit_file calls (PLAN.md log, Nov 8). The model sometimes closes a
+# string argument with a backtick instead of Gemma's string delimiter; vLLM's parser then drops old_string, ADK rejects
+# the call uncounted, and the model resends it, broken again 84-97% of the time. Strings written as one line with \n
+# escapes broke 21% of first attempts on the GPU, whole lines ending in a line break 3%.
+name: swe_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+instruction: !include prompts/system.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+generate_content_config: !include configs/sampling.yaml

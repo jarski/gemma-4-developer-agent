@@ -1,0 +1,24 @@
+Gemma 4 Developer Agent: a Kaggle competition entry and its measurement tools
+Copyright (c) 2026 jarski
+
+The code and text in this repository are licensed under the MIT License (LICENSE), except for the parts below.
+They come from others and keep their own license.
+
+- kit/scripts/edit.py, and its copies under agents/*/skills/kit/: robust-edit by MagicSword
+  (https://www.kaggle.com/datasets/magicsword001/robust-edit), Apache License 2.0, see kit/LICENSE-robust-edit.txt.
+  The changes are described in the file's header.
+
+- agents/v0 (except its README.md): copied unchanged from the public Kaggle notebook
+  honghanhhh/gemma-4-baseline-lb-0-24 as of 2026-10-10
+  (https://www.kaggle.com/code/honghanhhh/gemma-4-baseline-lb-0-24), Apache License 2.0, see
+  LICENSES/Apache-2.0.txt. The prompts of agents/v4 and of the bundles derived from it are changed versions of its
+  prompt: the text they keep from it stays under the Apache License 2.0, and our changes are under the MIT License.
+
+- discussions.md summarizes public forum threads and write-ups of the competition, with links to the originals,
+  which belong to their authors.
+
+Earlier releases of our own work carry other licenses, which still apply to those copies:
+
+- paper/writeup.md is published on Kaggle under CC BY 4.0.
+- The Kaggle dataset jarski/gemma-4-agent-measurement-kit holds an earlier copy of the tools under the Apache
+  License 2.0, and run data under CC BY 4.0.

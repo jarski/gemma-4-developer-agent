@@ -1,0 +1,12 @@
+# v3: v2-6m plus a solver prompt that asks for a complete change (devab1's failed patches were a third
+# the size of the reference fixes), show.py naming same-named functions, and clearer near-miss edit errors.
+# v2-6m: v2 with a 6-minute cap for runtime safety (PLAN.md W3, devab1 log of Oct 12); the kit's
+# nudges scale with it (edit by 2.6 min, finish from 4.9 min). v2: v1 with 40 tool calls (was 28),
+# thinking budget 2048 (was 4096), and kit helpers that report the time used and nudge.
+# A SequentialAgent runs the setup reliably; "first call X" in a prompt was skipped in 11 of 16 tasks (747923).
+name: swe_workflow
+agent_class: SequentialAgent
+description: Install the kit helpers, then resolve the issue.
+sub_agents:
+  - config_path: sub_agents/setup.yaml
+  - config_path: sub_agents/solver.yaml

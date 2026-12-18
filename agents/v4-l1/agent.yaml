@@ -1,0 +1,15 @@
+# v4-l1: v4 with LoRA l1 (PLAN.md W4), trained on v4's resolved runs of the training pool (gen1 on the GPU, gen2 on the TPU).
+# The adapter weights stay out of the repo: pass them to tools/check_bundle.py with --adapter l1=DIR,
+# and to an eval notebook through a dataset with make_eval_notebook.py --dataset ... --adapter l1=GLOB.
+name: swe_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+adapter: l1
+instruction: !include prompts/system.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+generate_content_config: !include configs/sampling.yaml

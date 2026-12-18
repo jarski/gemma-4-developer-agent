@@ -1,0 +1,34 @@
+# Paper-track draft: notes for review
+
+- **Submitted Nov 10** (by you, about 19:40 UTC). Editing closed on Nov 12, 23:59 UTC (Nov 13, 01:59 in Finland).
+- **Draft:** `paper/writeup.md`. 2,698 words before the references and 2,890 with them; 2,985 even if markdown symbols such as table pipes count as words (`wc -w`). The limit is 3,000.
+- **Deadline:** Nov 12, 23:59 UTC. A draft that isn't submitted by then doesn't count.
+- **How to post:** on https://www.kaggle.com/competitions/gemma-4-developer-agent-paper, join the competition (accept its rules), then click "New Writeup". The form's fields:
+  - Title: the first line, "Most Agent Fixes Don't Survive Measurement" (42 characters; Kaggle cuts titles at 80).
+  - Subtitle: the second line (186 characters). If the field won't take that many, use its first part: "Failure modes and null results for a budget-capped Gemma 4 coding agent".
+  - Card and Thumbnail Image: `paper/card.png` (1120×560, the 2:1 shape of Kaggle's 560×280; `card_560.png` is that exact size). Kaggle cuts a square thumbnail from the card, so the left half is a title tile that works alone; if the form lets you place the square, put it there. `paper/make_card.py` draws both.
+  - Submission Track: "Total Prizes Available", the only track. All three prizes are awarded from it.
+  - Project Description: everything from "## Abstract" to the end, references included. `sed -n '/^## Abstract/,$p' paper/writeup.md | pbcopy` copies it.
+  - Project Links: add the notebook https://www.kaggle.com/code/jarski/gemma-4-agent-measurement-kit-reproduce and the dataset https://www.kaggle.com/datasets/jarski/gemma-4-agent-measurement-kit. Both are private now; attached to the Writeup, they become public after the deadline. Their titles and (optional) descriptions:
+    - Notebook: "Rerun the paper's comparisons and parser test". "Reruns Section 4's parser repair on 24,433 logged tool calls, through vLLM's own parser code, and the paper's equal-time comparisons (Sections 2–5), from the dataset's GPU run logs. Runs on a CPU."
+    - Dataset: "Gemma 4 agent measurement kit: tools and run logs". "Our tools (a scorer replica for Kaggle's free 4×L4, the SWE-rebench development-set builder and task list, the replay tool, the parser test, the TPU LoRA pipeline) and the logs of seven 125-task GPU runs, with every model call and its token ids."
+  - Save, then press "Submit" (top right).
+- **Judging:** five criteria, weighted equally: novelty, quality (how general the approach is), relevance, verifiability, clarity. The prizes are Overall Best Paper ($15,000), Best New Resource ($10,000) and Best New Application ($10,000).
+- **The card image** shows each change against its baseline at equal time caps on the GPU (resolved development tasks of 125: thinking budget 1,024 +5, 512 −7, "check your fix" −8, the issue kept in the system prompt −2 and 0, the prompt against broken calls −5), inside a grey bar of ±2σ (8 tasks) between two runs of the same agent.
+- **Changed Nov 10, for posting:** 75 words cut, so the body stays under 3,000 words however they are counted (it was 3,060 by `wc -w`, 2,965 as rendered):
+  - Section 1: "Under such limits, how the agent spends its minutes matters as much as what it knows."
+  - Section 2: the hidden set's resolve rate (17% against 37%) moved from "Noise" into the limitations; "Runs" says the same in fewer words.
+  - Section 4: the TPU's break rates (17–38% of first attempts).
+  - Section 5: its opening sentence. "Both versions resolved 59 runs" is now "no more runs were resolved": 59 counted all runs of both sessions, while the table's 58 counts the 222 shared passes at 8 minutes.
+  - Limitations: the TPU's differences (bf16 weights, no thinking budget) are now a pointer to Section 3, which states them.
+- **Changed Nov 10, earlier:**
+  - Checked against the released data: v6's extra time per task is 5–9%, not 6–9% (5.23 against 4.97 scorer-minutes is 5%), and the two sessions in "Noise" stated 6 and 7 minutes in their first message, which the paper now says. The contributions mention the release.
+  - Section 4 now ends with an offline test of a parser repair. It replays the 24,433 logged tool calls of six GPU sessions through vLLM's own parser and a repaired copy: the repair completes 78% of the broken calls and changes well-formed calls only to remove stray backticks. `tools/parser_repair.py` reproduces every number. The abstract, lesson 3 and the limitations mention it.
+  - The abstract said "26% of `edit_file` calls". 26% is the share of `edit_file` and `write_file` calls together; for `edit_file` alone it is 29% (752 of 2,558), which the abstract now says.
+  - The example call in section 4 shows the arguments in the order the model writes them (`new_string` before `old_string`), which is why `new_string` swallows `old_string`.
+  - The references are checked: every arXiv number and venue matches arXiv and the proceedings. SWE-rebench now cites its NeurIPS 2025 venue.
+- **Your decisions:**
+  - **Code release: done (you chose it, Nov 10).** The dataset holds our tools, `env/` (without the files about the competition's public tasks), the 227-task SWE-rebench selection, the logs of seven GPU dev runs and vLLM's parser file; its `README.md` maps each part to the paper. The notebook reruns the parser test and the equal-time comparisons of sections 2–5 from it on a CPU; other GPU counts (such as section 3's compaction counts and section 4's table) come from the same logs but aren't in it. (The uploaded README's summary line still says "the paper's GPU results"; its reproduction section lists exactly what runs.) No agent bundles are included, but each logged request shows its bundle's prompt. The source is in `paper/kit/`.
+  - The Writeup is posted from your account, so you are its author.
+- **What to check:** every number comes from the PLAN.md log: sections 3 and 4 from Oct 31 to Nov 10, section 5 from Oct 12 to Nov 8, section 6 from Oct 24 to Oct 26.
+- **Not added:** the TPU A/B ab8 (v6-8m against v6-8m-ef) finished on Nov 10 but wasn't read before the deadline. On the TPU the prompt cut broken calls by 29% and resolved 63 runs to 56 (p = 0.17), the opposite of its GPU run (PLAN.md log, Nov 13). The paper's limitations already say TPU results may not transfer.

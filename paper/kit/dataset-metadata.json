@@ -1,0 +1,7 @@
+{
+  "title": "Gemma 4 agent measurement kit",
+  "id": "jarski/gemma-4-agent-measurement-kit",
+  "licenses": [{"name": "other"}],
+  "subtitle": "Scorer replica, dev set, replay tool and run logs behind a paper-track writeup",
+  "description": "Code and run data behind the paper-track writeup \"Most Agent Fixes Don't Survive Measurement\" (Google - The Gemma 4 Developer Agent competition). See README.md. Licenses: our code Apache-2.0; vLLM's parser file Apache-2.0; the SWE-rebench selection CC BY 4.0 (nebius/SWE-rebench-leaderboard); run data CC BY 4.0."
+}

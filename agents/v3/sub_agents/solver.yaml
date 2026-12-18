@@ -1,0 +1,17 @@
+name: swe_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+description: Resolves the GitHub issue.
+instruction: !include ../prompts/solver.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+# The solver sees the setup step's run_skill_script call in the history; an undeclared tool call is fatal.
+skills:
+  - skills/kit
+disallow_transfer_to_parent: true
+disallow_transfer_to_peers: true
+generate_content_config: !include ../configs/sampling.yaml

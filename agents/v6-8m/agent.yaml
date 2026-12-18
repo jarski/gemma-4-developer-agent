@@ -1,0 +1,14 @@
+# v6-8m: v6 (tb7 with the issue kept verbatim in the system prompt) with an 8-minute cap instead of 7, as
+# v4-tb1024-8m is to tb7. In the TPU A/B ab4, v6 resolved 70 runs to tb7's 60 at 7 minutes, gaining on the tasks
+# where tb7 compacted before its first edit (PLAN.md log, Nov 2).
+name: swe_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+instruction: !include prompts/system.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+generate_content_config: !include configs/sampling.yaml

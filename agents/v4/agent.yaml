@@ -1,0 +1,14 @@
+# v4: the LoRA track's base bundle (PLAN.md W4). v0's single agent and prompt with v2-6m's
+# runtime-safe budget (40 calls, 6 minutes, edit by call 15), thinking budget 2048, temperature 0.6.
+# Training data comes from runs of exactly this bundle, and the adapter is served with it.
+name: swe_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+instruction: !include prompts/system.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+generate_content_config: !include configs/sampling.yaml

@@ -1,0 +1,14 @@
+# v4-tb512-7m: v4-tb1024-7m with thinking budget 512 instead of 1024, everything else unchanged (PLAN.md log,
+# Oct 31). 1024 instead of 2048 resolved as many dev tasks or more in less time; this measures the next halving
+# (about 13% of tb1024's calls thought past 512 tokens) against a rerun of tb1024 in the same GPU session (ab3).
+name: swe_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+instruction: !include prompts/system.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+generate_content_config: !include configs/sampling.yaml

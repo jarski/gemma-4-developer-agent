@@ -1,0 +1,16 @@
+# v4-tb1024-8m-t03: v4-tb1024-8m (tb8) with temperature 0.3 instead of 0.6, nothing else changed (Nov 14). Two slips
+# cost tb8 calls: 5-8% of its first edit_file attempts break (a string closed with a backtick loses a parameter, and
+# the resend breaks again about 90% of the time), and 8% of its parsed edits fail because old_string doesn't match the
+# file. If the slip is the model's second choice, halving the temperature squares its odds, so both should get rarer;
+# if it is the first choice, they won't. Its GPU dev run is g4agent-t03dev (PLAN.md log, Nov 14).
+name: swe_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+instruction: !include prompts/system.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+generate_content_config: !include configs/sampling.yaml

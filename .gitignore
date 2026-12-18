@@ -1,0 +1,20 @@
+# Competition data: 22 GB, and the rules forbid redistributing it.
+# Re-download with: kaggle competitions download gemma-4-developer-agent
+/data/
+
+# Eval outputs, packaged submissions, wheels and model artifacts
+results/
+*.zip
+*.whl
+*.safetensors
+*.parquet
+*.npz
+
+# Python and notebooks
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store

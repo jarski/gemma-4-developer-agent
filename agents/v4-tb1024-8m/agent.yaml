@@ -1,0 +1,14 @@
+# v4-tb1024-8m: v4-tb1024-7m (tb7) with an 8-minute cap instead of 7, nothing else changed. Replayed at 8 scorer-
+# minutes, tb7's Oct 31 dev run resolves 51 of 125 instead of 48, at a mean of 5.05 minutes per task: less than
+# v4-7m (5.24) and v5 (5.48) at 7 minutes, which both scored within the 12-hour limit (PLAN.md log, Oct 31).
+name: swe_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+instruction: !include prompts/system.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+generate_content_config: !include configs/sampling.yaml

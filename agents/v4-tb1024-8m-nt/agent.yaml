@@ -1,0 +1,18 @@
+# v4-tb1024-8m-nt: v4-tb1024-8m (tb8) with include_thoughts: false, nothing else changed (Nov 14). The model still
+# thinks on every call (thinking_budget 1024 keeps thinking on), but since adk-submission 0.2.13 its earlier thoughts
+# are stripped from the session history and from every request. In tb8's GPU dev runs they made up about 20% of the
+# prompt when ADK compacted (2.9-3.1k of 14.8k tokens; it compacts at 14,336 prompt tokens), so compaction should come
+# about 3-4 calls later and less often, keeping the issue and the tool outputs in context longer. The risk is that
+# the model, trained to keep its thoughts within a tool-call chain, works worse without them. The forum's 35/129 with
+# "thought summaries off" predates 0.2.13. Its GPU runs are g4agent-ntpilot and g4agent-ntdev (PLAN.md log, Nov 14).
+name: swe_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+instruction: !include prompts/system.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+generate_content_config: !include configs/sampling.yaml

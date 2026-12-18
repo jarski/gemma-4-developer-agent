@@ -1,0 +1,8 @@
+# Linux stand-in for a Kaggle notebook (Python 3.13, no Docker) to test tools/kaggle_eval.py
+# without a GPU: `--gold` grades reference patches in the harness's subprocess sandbox.
+# Context: a folder holding the swegemma, adk-submission and adk-eval-core wheels.
+FROM swebench-sandbox:latest
+COPY *.whl /tmp/harness/
+RUN pip install --no-cache-dir --no-deps /tmp/harness/*.whl \
+    && pip install --no-cache-dir "google-adk==1.36.1" litellm docker pyyaml rich numpy networkx \
+       cachetools python-dotenv pandas google-genai

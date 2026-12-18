@@ -1,0 +1,7 @@
+# Small thinking budget: the step only makes one tool call (robust-edit's setting).
+temperature: 0.0
+top_p: 0.95
+max_output_tokens: 2048
+thinking_config:
+  thinking_budget: 512
+  include_thoughts: true

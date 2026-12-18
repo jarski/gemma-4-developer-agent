@@ -1,0 +1,10 @@
+# CPU stand-in for the TPU trainer's venv (tools/tpu_cpu_test.py): the locked versions of
+# env/tpu-train.lock.txt (minus libtpu, which has no CPU or arm64 wheel), plus torch and PEFT for the
+# Hugging Face reference.
+#   docker build -t g4agent-tunix-cpu -f env/Dockerfile.tunix-cpu env
+FROM python:3.12-slim
+COPY tpu-train.lock.txt /lock.txt
+RUN pip install -q --no-cache-dir -U pip uv && grep -v '^libtpu==' /lock.txt > /lock-cpu.txt \
+    && uv pip install --system --no-cache -r /lock-cpu.txt
+RUN uv pip install --system --no-cache --index-url https://download.pytorch.org/whl/cpu torch \
+    && uv pip install --system --no-cache peft

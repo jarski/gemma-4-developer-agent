@@ -1,0 +1,16 @@
+# v5: v4-tb1024-7m that checks its fix before submitting (PLAN.md log, Oct 26). Every dev run had 1-6 patches that
+# passed the issue's new tests but broke existing ones, mostly the same tasks, and partial fixes submitted without
+# running the issue's example. v4's prompt asked for the smallest change, one -k check, and to finish once the edit
+# is in. v5 asks for a change that fully implements the issue, runs the issue's example from /tmp, runs the changed
+# code's test file whole and fixes failures its change caused, and ends the reply after submit_patch.
+name: swe_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+instruction: !include prompts/system.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+generate_content_config: !include configs/sampling.yaml

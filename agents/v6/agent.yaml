@@ -1,0 +1,14 @@
+# v6: v4-tb1024-7m with the issue kept verbatim in the system prompt ({problem_description}), so it survives
+# ADK's compaction. In tb1024's dev run 101 of 125 runs compacted, and 48 of them before their first edit; after
+# compaction the first user message (the issue) is gone, replaced by the model's summary (PLAN.md log, Oct 31).
+name: swe_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+instruction: !include prompts/system.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+generate_content_config: !include configs/sampling.yaml

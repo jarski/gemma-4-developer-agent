@@ -1,0 +1,17 @@
+# v4-tb1024-8m-t10: v4-tb1024-8m (tb8) with temperature 1.0 instead of 0.6, nothing else changed (Nov 14). 1.0 is the
+# model's own default (generation_config.json: temperature 1.0, top_p 0.95, top_k 64). At 0.3 (v4-tb1024-8m-t03,
+# g4agent-t03dev) tb8 broke 2-4 times as many edit_file calls as at 0.6 (264 rejected calls against 65 and 130), resent
+# them broken 96% of the time, and resolved 43 dev tasks against tb7r's 51 at 8 scorer-minutes. If a lower temperature
+# locks the model into the broken form, a higher one should loosen it. Its GPU dev run is g4agent-t10dev (PLAN.md log,
+# Nov 14).
+name: swe_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+instruction: !include prompts/system.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+generate_content_config: !include configs/sampling.yaml
