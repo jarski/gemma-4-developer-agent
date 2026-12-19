@@ -1355,3 +1355,16 @@ Scores so far: v0 0.15, v2-6m 0.12, 0.17 (10/58) for each of **v4** (Oct 19), **
   - They ask competitors to report evaluation flaws to the host privately while a competition runs, and say doing so carries no penalty.
 - **The board** now has 7,139 teams, 3 fewer. The three teams at 0.22 are now 1st–3rd. Gold still goes to rank 24, silver to 356, bronze to 713. We moved from 1,865th to 1,864th.
 - **Found by the weekly watch:** its first run (session `cse_01SMCbcjQSrJW6J3kjX19bYR`) reported the update 23 minutes after it was posted.
+
+### 2026-12-18: **The public repository was rebuilt without the leaderboard snapshots, and its history replaced.**
+- **Why:** you asked to remove the old leaderboards from the public repository, because they list other people's names.
+- **Removed:**
+  - `make_public.py` now leaves out `leaderboard.md` and `leaderboard.json`.
+  - The few names of other teams in leaderboard notes (this log and `discussions.md`) are now replaced by topic numbers or ranks.
+- **The check:** every team and user name on both boards (11,513 names of 6+ characters) was searched in the export. The only real name left is honghanhhh, credited for v0 as the license requires.
+- **History:** a plain deletion would have kept the files in the history, so the snapshot was rebuilt as one fresh commit (03ab0ce) and force-pushed. The repository had 0 stars, forks and watchers. GitHub may keep the two replaced commits reachable by their direct links for a while.
+- **Forum post:** `public/forum_post.md` is rewritten in your first person, with one line saying that the work was done with Claude Code.
+
+### 2026-12-19: **The public README is in your first person, and what this project used is upvoted.**
+- **README:** `public/README.md` now reads as your work ("I", "my") and says in one paragraph how Claude Code was used, under the playbook's rule for public writing (2026-12-18). It also says that the working notes (this log, `CLAUDE.md`, `discussions.md`) say "we" because Claude Code wrote most of them. Pushed with `make_public.py --update`.
+- **Upvotes:** at your request, every public notebook, dataset and model that this project used or cited is upvoted on Kaggle from your account: 10 notebooks and datasets, and the Gemma 4 model. None had been upvoted before. The playbook now makes this a standing rule.
